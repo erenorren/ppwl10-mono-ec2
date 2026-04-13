@@ -26,4 +26,4 @@ COPY apps/frontend/nginx.conf /etc/nginx/conf.d/default.conf
 # Pastikan nginx berjalan di port 80 (bisa diubah ke 5173 jika perlu)
 EXPOSE 80
 
-CMD sh -c "echo '🦊 Frontend → http://localhost:5173' && nginx -g 'daemon off;'"
+CMD sh -c "echo '🦊 Frontend → http://100.53.182.9:5173' && nginx -g 'daemon off;'"
