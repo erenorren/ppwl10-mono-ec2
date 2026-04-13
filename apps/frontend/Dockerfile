@@ -2,6 +2,9 @@
 FROM oven/bun:1 AS builder
 WORKDIR /app
 
+ARG VITE_BACKEND_URL
+ENV VITE_BACKEND_URL=$VITE_BACKEND_URL
+
 COPY package.json bun.lock ./
 COPY apps/frontend/package.json ./apps/frontend/
 COPY packages/shared/package.json ./packages/shared/
@@ -20,6 +23,7 @@ FROM nginx:alpine
 COPY --from=builder /app/apps/frontend/dist /usr/share/nginx/html
 COPY apps/frontend/nginx.conf /etc/nginx/conf.d/default.conf
 
-CMD sh -c "echo '🦊 Frontend → http://localhost:5173' && nginx -g 'daemon off;'"
-
+# Pastikan nginx berjalan di port 80 (bisa diubah ke 5173 jika perlu)
 EXPOSE 80
+
+CMD sh -c "echo '🦊 Frontend → http://localhost:5173' && nginx -g 'daemon off;'"

@@ -11,7 +11,7 @@ import type { ApiResponse, HealthCheck, User } from "shared";
 const tokenStore = new Map<string, { access_token: string; refresh_token?: string }>();
 
 const app = new Elysia()
-  .use(cors({ origin: ["http://localhost:5173", "http://localhost:5174"], credentials: true }))
+  .use(cors({ origin: ["http://localhots:5173", "http://100.53.182.9:5173"], credentials: true }))
   .use(swagger())
   .use(cookie())
 
@@ -21,8 +21,15 @@ const app = new Elysia()
     message: "server running",
   }))
 
-  // Users (dari Phase 2)
-  .get("/users", async () => {
+  // Users
+  .get("/users", async ({ query, set }) => {
+    if (query.key !== "learn") {
+      set.status = 401;
+      return {
+        message: "Mohon maaf, kuncinya salah. Anda tidak bisa mengakses!",
+      };
+    }
+
     const users = await prisma.user.findMany();
     const response: ApiResponse<User[]> = {
       data: users,
@@ -135,7 +142,9 @@ const app = new Elysia()
 
   .listen(3000);
 
-console.log(`🦊 Backend → http://localhost:${app.server?.port}`);
-console.log(`📖 Swagger → http://localhost:${app.server?.port}/swagger`);
+console.log('Backend + http://localhost:3000');
+console.log('FRONTEND_URL =', process.env.FRONTEND_URL);
+console.log('DATABASE_URL =', process.env.DATABASE_URL);
+console.log('GOOGLE_REDIRECT_URL =', process.env.GOOGLE_REDIRECT_URL);
 
 export type App = typeof app;
